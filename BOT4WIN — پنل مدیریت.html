@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BOT4WIN — پنل مدیریت</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#100D18;--bg2:#171222;--card:#211A30;--el:#2A213B;--p:#8B5CF6;--p2:#A78BFA;--ok:#22C55E;--bad:#F43F5E;--warn:#F59E0B;--tx:#F8FAFC;--mu:#A1A1AA;--bd:rgba(167,139,250,.15);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#8B5CF622,transparent),var(--bg);color:var(--tx);font-size:14px;font-variant-numeric:tabular-nums;min-height:100vh}
+#app{display:flex;min-height:100vh}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sb{width:240px;background:var(--bg2);border-left:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;flex:none;transition:width .2s}
+.sb.c{width:72px}.sb.c .tx{display:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;padding:6px 8px 16px}
+.logo b{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--p),#6D28D9);display:grid;place-items:center;flex:none}
+.nv{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--mu);cursor:pointer;border:0;background:none;font:inherit;width:100%;text-align:right;position:relative}
+.nv:hover{background:#ffffff0a;color:var(--tx)}
+.nv.on{background:#8B5CF626;color:#fff}.nv.on:after{content:'';position:absolute;right:-12px;top:20%;height:60%;width:3px;background:var(--p2);border-radius:3px}
+.mn{flex:1;min-width:0;padding:0 24px 32px}
+.hd{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:#100D18d9;backdrop-filter:blur(12px)}
+.hd h1{font-size:20px}.bc{color:var(--mu);font-size:12px}
+.sp{flex:1}
+.bn{background:#F59E0B1a;border:1px solid #F59E0B55;color:#FCD34D;border-radius:10px;padding:8px 14px;font-size:12px;margin-bottom:16px;text-align:center}
+.card{background:linear-gradient(180deg,#ffffff08,transparent),var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;min-width:0}
+.card h3{font-size:14px;margin-bottom:12px}
+.g{display:grid;gap:14px;margin-bottom:16px}.g6{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.sh{display:flex;justify-content:space-between;align-items:center}
+.ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.sv{font-size:30px;font-weight:700;margin-top:10px}.sl{font-weight:500}.sd,.mu{color:var(--mu);font-size:12px}
+.live{color:var(--ok);font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #22C55E88}100%{box-shadow:0 0 0 9px #22C55E00}}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{color:var(--mu);font-weight:500;text-align:right;padding:10px 12px;font-size:12px;border-bottom:1px solid var(--bd)}
+td{padding:10px 12px;border-bottom:1px solid #ffffff0a}
+tr.r{cursor:pointer}tr.r:hover{background:#ffffff07}
+.b{padding:2px 10px;border-radius:99px;font-size:12px;display:inline-block}
+.ok{color:var(--ok);background:#22C55E1f}.bad{color:var(--bad);background:#F43F5E1f}.wn{color:var(--warn);background:#F59E0B1f}.pp{color:var(--p2);background:#8B5CF629}.nu{color:var(--mu);background:#ffffff0d}
+input,select{background:var(--el);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--p2)}
+.bt{background:var(--p);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.bt.g2b{background:var(--el);border:1px solid var(--bd)}.bt.dn{background:var(--bad)}.bt:disabled{opacity:.4;cursor:not-allowed}.bt.s{padding:4px 10px;font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.ov{position:fixed;inset:0;background:#000b;z-index:50;display:flex;justify-content:flex-end}.ov.c{justify-content:center;align-items:center}
+.dr{width:min(440px,100%);background:var(--bg2);border-right:1px solid var(--bd);padding:20px;overflow:auto}
+.dl{width:min(400px,92%);background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff0a}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff08;gap:8px}
+.tl{border-right:2px solid var(--bd);padding-right:14px;margin-right:6px}.tl>div{margin-bottom:12px;position:relative}.tl>div:before{content:'';position:absolute;right:-20px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--p2)}
+.dn2{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.lg div{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px}.lg i{width:10px;height:10px;border-radius:3px}
+.hb{height:10px;border-radius:6px;display:flex;overflow:hidden;background:#ffffff10;flex:1}
+.sk{height:14px;border-radius:6px;background:linear-gradient(90deg,#ffffff08,#ffffff18,#ffffff08);animation:pl2 1.2s infinite;background-size:200%}@keyframes pl2{to{background-position:-200%}}
+.nt{position:absolute;left:0;top:46px;width:340px;background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:12px;z-index:30;box-shadow:0 20px 40px #0008}
+.tg{position:fixed;bottom:20px;left:20px;background:var(--el);border:1px solid var(--p);padding:10px 16px;border-radius:10px;z-index:60}
+.sw{width:38px;height:22px;border-radius:99px;background:#ffffff22;border:0;position:relative;cursor:pointer}.sw:after{content:'';position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--p)}.sw.on:after{right:19px}
+.pg{display:flex;gap:6px;justify-content:center;margin-top:14px;align-items:center}
+@media(max-width:900px){.sb{width:72px}.sb .tx{display:none}.mn{padding:0 12px 24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),fa=n=>Math.round(n).toLocaleString('fa-IR'),T=n=>fa(n)+' تومان';
+const IC={dash:'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',live:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',sub:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',wd:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/>',pc:'<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',log:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',q:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',m:'<path d="M3 6h18M3 12h18M3 18h18"/>',scr:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',ck:'<path d="M20 6 9 17l-5-5"/>',ux:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6M17 14l5 5M22 14l-5 5"/>',up:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6M19 8v6M16 11h6"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',rf:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]}</svg>`;
+// ---- data ----
+const P={Starter:{d:3,price:19,r:9},Pro:{d:7,price:39,r:5},Elite:{d:14,price:99,r:0}};
+let seed=7;const rnd=()=>(seed=(seed*1664525+1013904223)%4294967296)/4294967296;
+const N=871,idx=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+const rank=[];idx.forEach((v,k)=>rank[v]=k);let duoLeft=14;
+const users=Array.from({length:N},(_,i)=>{const act=rank[i]<463,on=rank[i]<72,x=rnd(),plan=x<.5?'Starter':x<.82?'Pro':'Elite',isNew=(i*7919)%N<112;
+const duo=plan==='Starter'&&isNew&&duoLeft>0&&rnd()<.5&&(duoLeft--,true);
+const pick=a=>a[Math.floor(rnd()*a.length)];
+return{id:730001+i*11,plan,duo,act,on,isNew,days:act?1+Math.floor(rnd()*P[plan].d):0,lastMin:on?Math.floor(rnd()*2):act?pick([2,18,120,300,1500,7200]):pick([7200,17280,43200]),w:Math.round(110e6+rnd()*264e6),settled:rnd()<.5}});
+const com=u=>Math.round(u.w*P[u.plan].r/100),rate=u=>P[u.plan].r;
+const AD=['ADM-01','ADM-02','ADM-03'],AA=['تمدید اشتراک','تغییر وضعیت تسویه','تغییر وضعیت کاربر','ورود ادمین','خروج ادمین','تغییر پیکربندی'];
+const logs=Array.from({length:28},(_,i)=>{const a=AA[Math.floor(rnd()*6)];return{m:5+i*140+Math.floor(rnd()*60),adm:AD[i%3],a,u:AA.indexOf(a)<3?users[Math.floor(rnd()*N)].id:null}});
+const S={page:'dash',col:innerWidth<900,pres:false,notif:false,sel:null,conf:null,hist:false,load:false,read:{},pref:{a:1,b:1,c:0},upd:new Date(),toast:'',
+f:{users:{q:'',st:'all',plan:'all',acc:'all',se:'all',sort:'recent',size:10,pg:1},wd:{q:'',st:'all',plan:'all',acc:'all',se:'all',sort:'hi',size:10,pg:1},cm:{q:'',st:'all',plan:'all',acc:'all',se:'all',sort:'com',size:10,pg:1}}};
+const M=()=>({tot:N,act:users.filter(u=>u.act).length,ina:users.filter(u=>!u.act).length,on:users.filter(u=>u.on).length,exp:users.filter(u=>!u.act).length,nw:users.filter(u=>u.isNew).length});
+const C=()=>{let t=0,s=0,n=0;users.forEach(u=>{const c=com(u);t+=c;if(rate(u)){n++;if(u.settled)s+=c}});return{t,s,u:t-s,n}};
+const rel=m=>m<1?'همین الان':m<60?fa(m)+' دقیقه پیش':m<1440?fa(m/60|0)+' ساعت پیش':m<2880?'دیروز':fa(m/1440|0)+' روز پیش';
+const byId=id=>users.find(u=>u.id===id);
+const addLog=(a,u)=>{logs.unshift({m:0,adm:'ADM-01',a,u});S.upd=new Date()};
+const toast=t=>{S.toast=t;render();setTimeout(()=>{S.toast='';render()},2200)};
+function renew(id){const u=byId(id);u.act=true;u.days=P[u.plan].d;u.lastMin=Math.min(u.lastMin,1);addLog('تمدید اشتراک',id);}
+function settle(id){const u=byId(id);u.settled=!u.settled;addLog('تغییر وضعیت تسویه',id);}
+// ---- ui helpers ----
+const planB=u=>`<span class="b pp">${u.plan.toUpperCase()}</span>`,accB=u=>u.duo?'<span class="b pp">DUO</span>':'<span class="b nu">عادی</span>';
+const actB=u=>u.act?'<span class="b ok">فعال</span>':'<span class="b bad">غیرفعال</span>';
+const seB=u=>rate(u)?`<span class="b ${u.settled?'ok':'wn'}">${u.settled?'تسویه‌شده':'تسویه‌نشده'}</span>`:'<span class="b nu">بدون کارمزد</span>';
+const valid=u=>u.act?fa(u.days)+' روز باقی‌مانده':'منقضی‌شده';
+function list(f){const q=f.q.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const a=users.filter(u=>(!q||String(u.id).includes(q))&&(f.st==='all'||(f.st==='act')===u.act)&&(f.plan==='all'||u.plan===f.plan)&&(f.acc==='all'||(f.acc==='duo')===u.duo)&&(f.se==='all'||(rate(u)>0&&u.settled===(f.se==='ok'))));
+const so={recent:(x,y)=>x.lastMin-y.lastMin,hi:(x,y)=>y.w-x.w,lo:(x,y)=>x.w-y.w,com:(x,y)=>com(y)-com(x),days:(x,y)=>y.days-x.days};return a.sort(so[f.sort])}
+const sel=(k,f,opts)=>`<select data-k="${k}" data-f="${f}">${opts.map(([v,l])=>`<option value="${v}" ${S.f[k][f]==v?'selected':''}>${l}</option>`).join('')}</select>`;
+const O={st:[['all','همه کاربران'],['act','فعال'],['ina','غیرفعال']],plan:[['all','همه پلن‌ها'],['Starter','Starter'],['Pro','Pro'],['Elite','Elite']],acc:[['all','همه حساب‌ها'],['duo','DUO'],['reg','عادی']],se:[['all','همه تسویه‌ها'],['ok','تسویه‌شده'],['no','تسویه‌نشده']],
+sort:[['recent','آخرین فعالیت'],['hi','بیشترین برداشت'],['lo','کمترین برداشت'],['com','بیشترین کارمزد'],['days','زمان باقی‌مانده']],size:[10,25,50,100].map(n=>[n,fa(n)+' ردیف'])};
+const dflt={q:'',st:'all',plan:'all',acc:'all',se:'all',pg:1};
+function bar(k,fs){const f=S.f[k],n=Object.keys(dflt).filter(x=>x!=='pg'&&f[x]!==dflt[x]).length;
+return`<div class="bar"><div style="position:relative"><input id="q-${k}" data-k="${k}" data-f="q" value="${f.q}" placeholder="جستجوی شناسه کاربر" inputmode="numeric" style="padding-right:12px"></div>${fs.map(x=>sel(k,x,O[x])).join('')}${n?`<span class="b pp">${fa(n)} فیلتر فعال</span><button class="bt g2b s" data-a="clr" data-v="${k}">پاک‌کردن فیلترها</button>`:''}</div>`}
+function pager(k,total){const f=S.f[k],pc=Math.max(1,Math.ceil(total/f.size));if(f.pg>pc)f.pg=pc;const p=f.pg;let h=`<span class="mu">${fa(total)} نتیجه</span>`;
+const s=Math.max(1,Math.min(p-2,pc-4));for(let i=s;i<=Math.min(pc,s+4);i++)h+=`<button class="bt s ${i===p?'':'g2b'}" data-a="pg" data-v="${k}:${i}">${fa(i)}</button>`;
+return`<div class="pg"><button class="bt s g2b" data-a="pg" data-v="${k}:${p-1}" ${p<2?'disabled':''}>قبلی</button>${h}<button class="bt s g2b" data-a="pg" data-v="${k}:${p+1}" ${p>=pc?'disabled':''}>بعدی</button></div>`}
+function table(k,heads,rowFn,filt){const a=list(S.f[k]),f=S.f[k],rows=a.slice((f.pg-1)*f.size,f.pg*f.size);
+const body=S.load?Array(5).fill(`<tr><td colspan="${heads.length}"><div class="sk"></div></td></tr>`).join(''):rows.length?rows.map(rowFn).join(''):`<tr><td colspan="${heads.length}" style="text-align:center;padding:36px;color:var(--mu)">هیچ کاربری با این شناسه یا فیلترها پیدا نشد. فیلترها را پاک کنید یا شناسه دیگری امتحان کنید.</td></tr>`;
+return bar(k,filt)+`<div class="tw"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`+pager(k,a.length)}
+// ---- charts ----
+const donut=ps=>{const t=ps.reduce((a,p)=>a+p.v,0),C0=251.3;let o=0;return`<div class="dn2"><svg viewBox="0 0 100 100" width="130" height="130"><g transform="rotate(-90 50 50)">${ps.map(p=>{const l=p.v/t*C0,s=`<circle cx="50" cy="50" r="40" fill="none" stroke="${p.c}" stroke-width="14" stroke-dasharray="${l} ${C0-l}" stroke-dashoffset="${-o}"/>`;o+=l;return s}).join('')}</g><text x="50" y="54" text-anchor="middle" fill="#F8FAFC" font-size="14">${fa(t)}</text></svg><div class="lg">${ps.map(p=>`<div><i style="background:${p.c}"></i>${p.l} <b>${fa(p.v)}</b></div>`).join('')}</div></div>`};
+const area=(v,l)=>{const W=300,H=110,mx=Math.max(...v)*1.05,pt=v.map((y,i)=>[W-i*W/(v.length-1),H-y/mx*H]);const ln=pt.map(p=>p.join(',')).join(' ');
+return`<svg viewBox="0 0 ${W} ${H+6}" width="100%" height="130"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".45"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs><polygon points="${ln} 0,${H} ${W},${H}" fill="url(#ga)"/><polyline points="${ln}" fill="none" stroke="#A78BFA" stroke-width="2"/>${pt.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#A78BFA"/>`).join('')}</svg><div class="sh mu" style="direction:ltr;flex-direction:row-reverse">${l.map(x=>`<span>${x}</span>`).join('')}</div>`};
+const stat=(l,v,i,c,d,x='')=>`<div class="card"><div class="sh"><span class="ic" style="color:${c};background:${c}22">${ic(i)}</span>${x}</div><div class="sv">${fa(v)}</div><div class="sl">${l}</div><div class="sd">${d}</div></div>`;
+const rows=(a,f)=>a.map(u=>`<div class="row" ><span>${u.id} ${planB(u)}</span><span class="mu">${f(u)}</span></div>`).join('')||'<div class="mu">موردی نیست</div>';
+const evI=a=>a.includes('تمدید')?'ck':a.includes('تسویه')?'wd':a.includes('ورود')||a.includes('خروج')?'out':a.includes('پیکربندی')?'set':'users';
+const tlist=(a,n)=>`<div class="tl">${a.slice(0,n).map(l=>`<div><span>${l.a}${l.u?` — <b>${l.u}</b>`:''}</span><div class="mu" style="position:static">${l.adm} · ${rel(l.m)}</div></div>`).join('')}</div>`;
+// ---- pages ----
+function dash(){const m=M(),c=C(),pl=['Starter','Pro','Elite'],cnt=p=>users.filter(u=>u.plan===p).length,pc=Math.round(m.act/m.tot*100);
+const exp=users.filter(u=>u.act&&u.days<=1).sort((a,b)=>a.days-b.days).slice(0,5);
+return`<div class="card sh" style="margin-bottom:16px;flex-wrap:wrap;gap:8px"><div><h2 style="font-size:20px">خوش آمدید، ادمین</h2><div class="mu">نمای کلی پلتفرم BOT4WIN — Poop V.5 و Crash V.7</div></div><span class="mu">آخرین به‌روزرسانی: ${S.upd.toLocaleTimeString('fa-IR')}</span></div>
+<div class="g g6">${stat('کل کاربران ثبت‌شده',m.tot,'users','#A78BFA','مجموع رکوردهای نمایشی')}${stat('کاربران دارای اشتراک فعال',m.act,'ck','#22C55E',fa(pc)+'٪ از کل کاربران')}${stat('کاربران غیرفعال',m.ina,'ux','#F43F5E','بدون اشتراک معتبر')}
+${stat('کاربران آنلاین در لحظه',m.on,'live','#22C55E','زیرمجموعه‌ای از کاربران فعال (شبیه‌سازی)','<span class="live"><i class="pulse"></i>LIVE</span>')}${stat('اشتراک‌های منقضی‌شده',m.exp,'cal','#F59E0B','نیازمند تمدید توسط ادمین')}${stat('کاربران جدید این ماه',m.nw,'up','#8B5CF6','ثبت‌نام‌های ماه جاری')}</div>
+<div class="g g3"><div class="card"><h3>آنلاین‌ها (${fa(m.on)})</h3>${rows(users.filter(u=>u.on).slice(0,5),u=>rel(u.lastMin))}</div>
+<div class="card"><h3>اخیراً فعال</h3>${rows(users.filter(u=>u.act&&!u.on).sort((a,b)=>a.lastMin-b.lastMin).slice(0,5),u=>rel(u.lastMin))}</div>
+<div class="card"><h3>نزدیک به انقضا</h3>${rows(exp,u=>fa(u.days)+' روز')}</div>
+<div class="card"><h3>تمدیدهای اخیر</h3>${logs.filter(l=>l.a==='تمدید اشتراک').slice(0,5).map(l=>`<div class="row"><span>${l.u}</span><span class="mu">${rel(l.m)}</span></div>`).join('')}</div></div>
+<div class="g g3"><div class="card"><h3>رشد کاربران</h3>${area([412,520,610,705,m.tot-m.nw,m.tot],['تیر','مرداد','شهریور','مهر','آبان','آذر'])}<div class="mu" style="font-size:11px;margin-top:6px;opacity:.7">داده نمونه</div></div>
+<div class="card"><h3>کاربران فعال روزانه</h3>${area([371,402,388,430,419,441,m.act],['ش','ی','د','س','چ','پ','ج'].reverse().reverse())}<div class="mu" style="font-size:11px;margin-top:6px;opacity:.7">داده نمونه</div></div>
+<div class="card"><h3>فعال در برابر غیرفعال</h3>${donut([{v:m.act,c:'#22C55E',l:'فعال'},{v:m.ina,c:'#F43F5E',l:'غیرفعال'}])}</div>
+<div class="card"><h3>توزیع پلن‌ها</h3>${donut(pl.map((p,i)=>({v:cnt(p),c:['#8B5CF6','#A78BFA','#F59E0B'][i],l:p})))}</div>
+<div class="card"><h3>وضعیت تسویه کارمزد</h3>${[['تسویه‌شده',c.s,'#22C55E'],['تسویه‌نشده',c.u,'#F59E0B']].map(x=>`<div style="margin:10px 0"><div class="sh"><span>${x[0]}</span><b>${T(x[1])}</b></div><div class="hb"><i style="width:${x[1]/c.t*100}%;background:${x[2]}"></i></div></div>`).join('')}<div class="mu">مجموع: ${T(c.t)}</div></div>
+<div class="card"><h3>رویدادهای اخیر</h3>${tlist(logs,6)}</div></div>`}
+function usersPage(){const h=['شناسه کاربر','نوع اشتراک','نوع حساب','اعتبار اشتراک','وضعیت فعالیت','آخرین فعالیت','مبلغ برداشت','نرخ کارمزد','مبلغ کارمزد','وضعیت تسویه'];if(!S.pres)h.push('عملیات');
+return`<div class="card">${table('users',h,u=>`<tr class="r" data-a="open" data-v="${u.id}"><td><b>${u.id}</b></td><td>${planB(u)}</td><td>${accB(u)}</td><td>${valid(u)}</td><td>${actB(u)}</td><td>${rel(u.lastMin)}</td><td>${T(u.w)}</td><td>${fa(rate(u))}٪</td><td>${T(com(u))}</td><td>${seB(u)}</td>${S.pres?'':'<td><button class="bt s g2b" data-a="open" data-v="'+u.id+'">جزئیات</button></td>'}</tr>`,['st','plan','acc','se','sort','size'])}<div class="mu" style="margin-top:10px">داده‌های برداشت و زمان فعالیت نمایشی هستند و تراکنش واقعی مشتریان نیستند.</div></div>`}
+function livePage(){const m=M(),o=users.filter(u=>u.on).sort((a,b)=>a.lastMin-b.lastMin);
+return`<div class="g g6">${stat('آنلاین در لحظه',m.on,'live','#22C55E','حالت نمایشی','<span class="live"><i class="pulse"></i>LIVE</span>')}${stat('اشتراک‌های فعال',m.act,'ck','#8B5CF6','')}</div>
+<div class="card"><h3>کاربران آنلاین <span class="b wn">حالت نمایشی — اتصال واقعی به ربات برقرار نیست</span></h3><div class="g g6">${o.map(u=>`<div class="card" style="cursor:pointer;padding:12px" data-a="open" data-v="${u.id}"><div class="sh"><b>${u.id}</b><span class="live"><i class="pulse"></i></span></div><div class="mu">${planB(u)} آخرین اتصال: ${rel(u.lastMin)}</div></div>`).join('')}</div></div>
+<div class="card" style="margin-top:16px"><h3>اخیراً فعال</h3>${rows(users.filter(u=>u.act&&!u.on).sort((a,b)=>a.lastMin-b.lastMin).slice(0,8),u=>rel(u.lastMin))}</div>`}
+function subsPage(){const m=M(),pl=Object.keys(P),ex=users.filter(u=>u.act&&u.days<=1).sort((a,b)=>a.days-b.days),ed=users.filter(u=>!u.act).slice(0,8),rn=u=>`<button class="bt s" data-a="askrenew" data-v="${u.id}">تمدید</button>`;
+return`<div class="g g6">${stat('اشتراک‌های فعال',m.act,'ck','#22C55E','')}${stat('اشتراک‌های منقضی‌شده',m.exp,'cal','#F59E0B','')}${stat('حساب‌های DUO',users.filter(u=>u.duo).length,'users','#A78BFA','فقط Starter')}${stat('نزدیک به انقضا',ex.length,'bell','#F43F5E','کمتر از ۲ روز')}</div>
+<div class="g g3">${pl.map(p=>{const a=users.filter(u=>u.plan===p);return`<div class="card"><h3>${p}</h3><div class="kv"><span class="mu">مدت / قیمت</span><span>${fa(P[p].d)} روز / ${fa(P[p].price)} USDT</span></div><div class="kv"><span class="mu">کارمزد</span><span>${fa(P[p].r)}٪</span></div><div class="kv"><span class="mu">فعال / کل</span><span>${fa(a.filter(u=>u.act).length)} / ${fa(a.length)}</span></div></div>`}).join('')}</div>
+<div class="g g2"><div class="card"><h3>نزدیک به انقضا</h3>${ex.slice(0,10).map(u=>`<div class="row"><span>${u.id} ${planB(u)}</span><span>${fa(u.days)} روز ${rn(u)}</span></div>`).join('')||'<div class="mu">موردی نیست</div>'}</div>
+<div class="card"><h3>منقضی‌شده‌ها (نمونه)</h3>${ed.map(u=>`<div class="row"><span>${u.id} ${planB(u)}</span>${rn(u)}</div>`).join('')}</div></div>`}
+function wdPage(){return`<div class="card">${table('wd',['شناسه کاربر','نوع اشتراک','مبلغ برداشت','کارمزد','وضعیت تسویه'],u=>`<tr class="r" data-a="open" data-v="${u.id}"><td><b>${u.id}</b></td><td>${planB(u)}</td><td>${T(u.w)}</td><td>${T(com(u))}</td><td>${seB(u)}</td></tr>`,['plan','se','sort','size'])}<div class="mu" style="margin-top:10px">مبالغ نمایشی هستند. تاریخ، شناسه تراکنش و تأیید پرداخت در داده‌ها وجود ندارد و ساخته نشده است.</div></div>`}
+function cmPage(){const c=C(),by=p=>{const a=users.filter(u=>u.plan===p);return{t:a.reduce((s,u)=>s+com(u),0),s:a.filter(u=>u.settled).reduce((s,u)=>s+com(u),0)}};
+return`<div class="g g6">${stat('مجموع کارمزدها',c.t,'pc','#8B5CF6','تومان')}${stat('کارمزدهای تسویه‌شده',c.s,'ck','#22C55E','تومان')}${stat('کارمزدهای تسویه‌نشده',c.u,'cal','#F59E0B','تومان')}${stat('تعداد کاربران دارای کارمزد',c.n,'users','#A78BFA','Starter و Pro')}</div>
+<div class="card" style="margin-bottom:16px"><h3>کارمزد به تفکیک پلن</h3>${['Starter','Pro','Elite'].map(p=>{const b=by(p);return`<div style="margin:10px 0"><div class="sh"><span>${p} (${fa(P[p].r)}٪)</span><b>${T(b.t)}</b></div><div class="hb"><i style="width:${b.t?b.s/b.t*100:0}%;background:#22C55E"></i><i style="flex:1;background:${b.t?'#F59E0B':'transparent'}"></i></div></div>`}).join('')}<div class="mu">سبز: تسویه‌شده — زرد: تسویه‌نشده</div></div>
+<div class="card">${table('cm',['شناسه کاربر','نوع اشتراک','نوع حساب','مبلغ برداشت','نرخ','کارمزد','وضعیت تسویه'],u=>`<tr class="r" data-a="open" data-v="${u.id}"><td><b>${u.id}</b></td><td>${planB(u)}</td><td>${accB(u)}</td><td>${T(u.w)}</td><td>${fa(rate(u))}٪</td><td>${T(com(u))}</td><td>${seB(u)}</td></tr>`,['plan','acc','se','sort','size'])}<div class="mu" style="margin-top:10px">هر حساب DUO یک رکورد برداشت دارد و کارمزد آن فقط یک‌بار محاسبه می‌شود.</div></div>`}
+function logPage(){return`<div class="card"><div class="tw"><table><thead><tr><th>شناسه ادمین</th><th>عملیات</th><th>شناسه کاربر</th><th>زمان</th></tr></thead><tbody>${logs.slice(0,80).map(l=>`<tr><td>${l.adm}</td><td>${ic(evI(l.a))} ${l.a}</td><td>${l.u||'—'}</td><td>${rel(l.m)}</td></tr>`).join('')}</tbody></table></div><div class="mu" style="margin-top:10px">رکوردهای قدیمی نمایشی هستند؛ عملیاتی که در این نشست انجام دهید ثبت می‌شود.</div></div>`}
+const tg=(k,l)=>`<div class="row"><span>${l}</span><button class="sw ${S.pref[k]?'on':''}" data-a="pref" data-v="${k}" aria-label="${l}"></button></div>`;
+function setPage(){return`<div class="g g2"><div class="card"><h3>پروفایل ادمین</h3><div class="kv"><span class="mu">شناسه</span><span>ADM-01</span></div><div class="kv"><span class="mu">نقش</span><span>مدیر ارشد</span></div></div>
+<div class="card"><h3>ظاهر</h3><div class="row"><span>منوی جمع‌شده</span><button class="sw ${S.col?'on':''}" data-a="col" aria-label="منوی جمع‌شده"></button></div><div class="row"><span>حالت ارائه</span><button class="sw ${S.pres?'on':''}" data-a="pres" aria-label="حالت ارائه"></button></div></div>
+<div class="card"><h3>اعلان‌ها</h3>${tg('a','انقضای اشتراک')}${tg('b','کارمزد تسویه‌نشده')}${tg('c','ثبت‌نام جدید')}</div>
+<div class="card"><h3>امنیت و نشست</h3><p class="mu" style="margin-bottom:10px">این نمونه احراز هویت واقعی ندارد. در نسخه عملیاتی ورود، نشست و دسترسی‌ها باید در بک‌اند مدیریت شوند.</p><button class="bt dn" data-a="askout">خروج از نشست</button></div>
+<div class="card"><h3>درباره برنامه</h3><div class="kv"><span class="mu">نسخه</span><span>نمونه ۰٫۱</span></div><div class="kv"><span class="mu">داده</span><span>نمایشی، بدون اتصال به سیستم زنده</span></div></div></div>`}
+const NAV=[['dash','داشبورد','dash'],['users','مدیریت کاربران','users'],['live','فعالیت زنده','live'],['subs','مدیریت اشتراک‌ها','sub'],['wd','گزارش برداشت‌ها','wd'],['cm','مدیریت کارمزدها','pc'],['log','گزارش فعالیت ادمین‌ها','log'],['set','تنظیمات','set']];
+const PG={dash,users:usersPage,live:livePage,subs:subsPage,wd:wdPage,cm:cmPage,log:logPage,set:setPage};
+const NT=()=>{const m=M(),ex=users.filter(u=>u.act&&u.days<=1).length,un=users.filter(u=>rate(u)&&!u.settled).length;return[
+{id:1,s:'warn',t:'اشتراک در آستانه انقضا',d:`${fa(ex)} کاربر کمتر از ۲ روز اعتبار دارند`},{id:2,s:'bad',t:'اشتراک‌های منقضی‌شده',d:`${fa(m.exp)} اشتراک منقضی شده است`},{id:3,s:'info',t:'ثبت‌نام‌های جدید',d:`${fa(m.nw)} کاربر جدید این ماه`},
+{id:4,s:'info',t:'فعالیت اخیر کاربران',d:`${fa(m.on)} کاربر آنلاین (نمایشی)`},{id:5,s:'warn',t:'کارمزد تسویه‌نشده',d:`${fa(un)} رکورد در انتظار تسویه`},{id:6,s:'bad',t:'مشکل اتصال سیستم',d:'اتصال به سرویس ربات برقرار نیست؛ حالت نمایشی'}]};
+const SC={bad:'#F43F5E',warn:'#F59E0B',info:'#A78BFA'};
+function drawer(){const u=byId(S.sel);if(!u)return'';const ev=[...logs.filter(l=>l.u===u.id),{a:'ثبت حساب (نمایشی)',adm:'سیستم',m:u.isNew?10000:90000}];
+return`<div class="ov" data-a="close"><div class="dr" data-stop="1"><div class="sh"><h2>کاربر ${u.id}</h2><button class="bt s g2b" data-a="close" aria-label="بستن">${ic('x')}</button></div><div style="margin:12px 0">${planB(u)} ${accB(u)} ${actB(u)}</div>
+${[['وضعیت اشتراک',u.act?'فعال':'منقضی‌شده'],['اعتبار باقی‌مانده',valid(u)],['آخرین فعالیت',rel(u.lastMin)],['مبلغ برداشت',T(u.w)],['نرخ کارمزد',fa(rate(u))+'٪'],['مبلغ کارمزد',T(com(u))]].map(x=>`<div class="kv"><span class="mu">${x[0]}</span><span>${x[1]}</span></div>`).join('')}<div class="kv"><span class="mu">وضعیت تسویه</span>${seB(u)}</div>
+${u.duo?'<p class="mu" style="margin:8px 0">حساب DUO: برداشت و کارمزد در سطح حساب یک‌بار ثبت می‌شود.</p>':''}
+${S.pres?'':`<div class="bar" style="margin-top:14px"><button class="bt" data-a="askrenew" data-v="${u.id}">تمدید اشتراک</button><button class="bt g2b" data-a="asksettle" data-v="${u.id}" ${rate(u)?'':'disabled'}>تغییر وضعیت تسویه</button><button class="bt g2b" data-a="hist">مشاهده تاریخچه</button></div>`}
+<h3 style="margin:14px 0 10px">تاریخچه فعالیت</h3>${tlist(ev,S.hist?50:3)}<div class="mu">داده‌ها نمایشی هستند.</div></div></div>`}
+function dialog(){const c=S.conf;return c?`<div class="ov c" data-a="cancel"><div class="dl" data-stop="1"><h3 style="margin-bottom:8px">تأیید عملیات</h3><p class="mu" style="margin-bottom:16px">${c.msg}</p><div class="bar"><button class="bt" data-a="ok">تأیید</button><button class="bt g2b" data-a="cancel">انصراف</button></div></div></div>`:''}
+function render(){const ae=document.activeElement,id=ae&&ae.id,sp=ae&&ae.selectionStart,nt=NT(),un=nt.filter(n=>!S.read[n.id]).length,t=NAV.find(n=>n[0]===S.page)[1];
+$('#app').innerHTML=`<aside class="sb ${S.col?'c':''}"><div class="logo"><b>${ic('live')}</b><span class="tx">BOT4WIN</span></div>${NAV.filter(n=>!(S.pres&&(n[0]==='set'||n[0]==='log'))).map(n=>`<button class="nv ${S.page===n[0]?'on':''}" data-a="nav" data-v="${n[0]}">${ic(n[2])}<span class="tx">${n[1]}</span></button>`).join('')}<div class="sp"></div>
+<button class="nv" data-a="col">${ic('m')}<span class="tx">جمع‌کردن منو</span></button>${S.pres?'':`<div class="nv" style="cursor:default"><b class="ic" style="background:#8B5CF633;width:30px;height:30px;font-size:11px">AD</b><span class="tx">ADM-01</span></div><button class="nv" data-a="askout">${ic('out')}<span class="tx">خروج</span></button>`}</aside>
+<main class="mn"><header class="hd"><div><div class="bc">BOT4WIN / ${t}</div><h1>${t}</h1></div><div class="sp"></div>
+${S.pres?'':`<div style="position:relative">${ic('q').replace('class="i"','class="i" style="position:absolute;right:10px;top:10px;color:#A1A1AA"')}<input id="gs" placeholder="جستجوی شناسه کاربر…" style="padding-right:34px;width:200px"></div>`}
+<span class="b nu" title="DEMO DATA — NOT CONNECTED TO LIVE SYSTEM">DEMO DATA${S.pres?' · '+S.upd.toLocaleTimeString('fa-IR'):''}</span><span class="mu" id="clk">${new Date().toLocaleString('fa-IR')}</span>
+<button class="bt ${S.pres?'':'g2b'}" data-a="pres">${ic('scr')}حالت ارائه</button>
+${S.pres?'':`<div style="position:relative"><button class="bt g2b" data-a="nt" aria-label="اعلان‌ها">${ic('bell')}${un?`<b class="b bad">${fa(un)}</b>`:''}</button>${S.notif?`<div class="nt"><div class="sh" style="margin-bottom:8px"><b>اعلان‌ها</b><button class="bt s g2b" data-a="readall">خواندن همه</button></div>${nt.map(n=>`<div class="row" style="cursor:pointer;opacity:${S.read[n.id]?.5:1}" data-a="rd" data-v="${n.id}"><span><b style="color:${SC[n.s]}">${n.t}</b><div class="mu">${n.d}</div></span>${S.read[n.id]?'':'<i class="pulse" style="background:'+SC[n.s]+'"></i>'}</div>`).join('')}</div>`:''}</div>`}</header>
+${PG[S.page]()}</main>${drawer()}${dialog()}${S.toast?`<div class="tg">${S.toast}</div>`:''}`;
+if(id){const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(sp,sp)}catch(e){}}}}
+setInterval(()=>{const c=$('#clk');if(c)c.textContent=new Date().toLocaleString('fa-IR')},1000);
+const flt=()=>{S.load=true;render();setTimeout(()=>{S.load=false;render()},220)};
+document.addEventListener('click',e=>{if(e.target.dataset.stop&&!e.target.closest('[data-a]'))return;const t=e.target.closest('[data-a]');if(!t||(e.target.closest('[data-stop]')&&t.dataset.a==='close'&&!t.closest('[data-stop]')?false:false))return;
+const a=t.dataset.a,v=t.dataset.v;if((a==='close'||a==='cancel')&&e.target!==t&&e.target.closest('[data-stop]')&&!e.target.closest('button'))return;
+if(a==='nav'){S.page=v;S.notif=false;S.sel=null}else if(a==='col')S.col=!S.col;else if(a==='pres'){S.pres=!S.pres;S.notif=false}else if(a==='nt')S.notif=!S.notif;else if(a==='rd')S.read[v]=1;else if(a==='readall')NT().forEach(n=>S.read[n.id]=1);
+else if(a==='open'){S.sel=+v;S.hist=false}else if(a==='close')S.sel=null;else if(a==='cancel')S.conf=null;else if(a==='hist')S.hist=!S.hist;else if(a==='pref')S.pref[v]=S.pref[v]?0:1;
+else if(a==='clr'){Object.assign(S.f[v],dflt);return flt()}else if(a==='pg'){const[k,p]=v.split(':');S.f[k].pg=+p}
+else if(a==='askrenew'){S.conf={msg:`اشتراک کاربر ${v} تمدید شود؟`,fn:()=>renew(+v),t:'اشتراک تمدید شد'}}else if(a==='asksettle'){S.conf={msg:`وضعیت تسویه کاربر ${v} تغییر کند؟`,fn:()=>settle(+v),t:'وضعیت تسویه تغییر کرد'}}
+else if(a==='askout'){S.conf={msg:'از این نشست نمایشی خارج می‌شوید؟ سروری برای قطع ارتباط وجود ندارد.',fn:()=>addLog('خروج ادمین',null),t:'خروج ثبت شد (نمایشی)'}}
+else if(a==='ok'){const c=S.conf;S.conf=null;c.fn();return toast(c.t)}
+render()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='gs')return;if(t.dataset.f==='q'){S.f[t.dataset.k].q=t.value;S.f[t.dataset.k].pg=1;flt()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f&&t.dataset.f!=='q'){const f=S.f[t.dataset.k];f[t.dataset.f]=t.dataset.f==='size'?+t.value:t.value;f.pg=1;flt()}});
+document.addEventListener('keydown',e=>{if(e.target.id==='gs'&&e.key==='Enter'){S.f.users.q=e.target.value;S.f.users.pg=1;S.page='users';render()}});
+render();
+</script></body></html>
